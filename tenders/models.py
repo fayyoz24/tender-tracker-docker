@@ -13,11 +13,16 @@ class Tender(models.Model):
     title = models.CharField(max_length=255)
     description = models.TextField(blank=True)
     contract_amount = models.DecimalField(
-        max_digits=14, decimal_places=2, null=True, blank=True,
+        max_digits=14,
+        decimal_places=2,
+        null=True,
+        blank=True,
         help_text="Contract amount, in local currency. Optional at creation time.",
     )
     status = models.CharField(
-        max_length=10, choices=Status.choices, default=Status.DRAFT,
+        max_length=10,
+        choices=Status.choices,
+        default=Status.DRAFT,
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -37,7 +42,9 @@ class TenderStatusHistory(models.Model):
     """
 
     tender = models.ForeignKey(
-        Tender, on_delete=models.CASCADE, related_name="history",
+        Tender,
+        on_delete=models.CASCADE,
+        related_name="history",
     )
     old_status = models.CharField(max_length=10, choices=Tender.Status.choices)
     new_status = models.CharField(max_length=10, choices=Tender.Status.choices)
@@ -46,7 +53,8 @@ class TenderStatusHistory(models.Model):
         help_text="Username or email of whoever made the change.",
     )
     reason = models.TextField(
-        blank=True, help_text="Why the status changed (optional but recommended).",
+        blank=True,
+        help_text="Why the status changed (optional but recommended).",
     )
     changed_at = models.DateTimeField(auto_now_add=True)
 

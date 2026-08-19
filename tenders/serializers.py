@@ -7,8 +7,12 @@ class TenderStatusHistorySerializer(serializers.ModelSerializer):
     class Meta:
         model = TenderStatusHistory
         fields = [
-            "id", "old_status", "new_status",
-            "changed_by", "reason", "changed_at",
+            "id",
+            "old_status",
+            "new_status",
+            "changed_by",
+            "reason",
+            "changed_at",
         ]
         read_only_fields = fields
 
@@ -17,8 +21,13 @@ class TenderSerializer(serializers.ModelSerializer):
     class Meta:
         model = Tender
         fields = [
-            "id", "title", "description", "contract_amount",
-            "status", "created_at", "updated_at",
+            "id",
+            "title",
+            "description",
+            "contract_amount",
+            "status",
+            "created_at",
+            "updated_at",
         ]
         # status is changed only through the dedicated /status/ endpoint,
         # never through a plain update. That is the one place we log history.
@@ -35,7 +44,5 @@ class TenderStatusUpdateSerializer(serializers.Serializer):
     def validate_new_status(self, value):
         tender: Tender = self.context["tender"]
         if value == tender.status:
-            raise serializers.ValidationError(
-                f"Tender is already in status '{value}'."
-            )
+            raise serializers.ValidationError(f"Tender is already in status '{value}'.")
         return value
