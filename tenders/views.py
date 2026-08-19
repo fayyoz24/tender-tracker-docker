@@ -25,9 +25,7 @@ class TenderViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=["post"])
     def status(self, request, pk=None):
         tender = self.get_object()
-        serializer = TenderStatusUpdateSerializer(
-            data=request.data, context={"tender": tender}
-        )
+        serializer = TenderStatusUpdateSerializer(data=request.data, context={"tender": tender})
         serializer.is_valid(raise_exception=True)
 
         old_status = tender.status
